@@ -12,7 +12,9 @@ Ask Ace Chat a fresh text question in a FastGPT workflow using your Ace Data Clo
 
 Each run sends one non-streaming request without an existing conversation ID and asks Ace Chat to skip previous conversation history and account memory. It does not continue or retrieve conversations; multi-turn use requires a separate per-user session binding. Ace Chat may still save the new conversation under the application account, and a shared application key can make it accessible to that account's operators. Empty unattended skill and MCP allowlists do not pre-authorize their write actions; built-in tools may still be available. Review your input and account access accordingly. [Privacy](https://github.com/AceDataCloud/AceChatFastGPT/blob/main/PRIVACY.md)
 
-The selected model and any applicable tools may consume credits. After a timeout or incomplete result, check the original application request or returned conversation ID before retrying. This version does not support streaming, attachments, or paused tool flows.
+Ace Chat associates conversations with the actor represented by the application key, not automatically with each FastGPT end user. A shared key is not a per-user conversation boundary; this version does not accept existing conversation IDs.
+
+The selected model and any applicable tools may consume credits. Stopping a FastGPT workflow or reaching the client timeout does not guarantee that an already submitted Ace Chat request stops; it may continue and consume credits. After a timeout or incomplete result, check the original application request or returned conversation ID before retrying. This version does not support streaming, attachments, cancellation, or paused tool flows.
 
 ## Development
 

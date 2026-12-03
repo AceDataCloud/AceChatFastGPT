@@ -53,6 +53,6 @@ test('sanitizes API failures and never retries ambiguous transport errors', asyn
     .mockRejectedValueOnce(new DOMException('Timed out with fixture-key', 'TimeoutError'));
   vi.stubGlobal('fetch', fetchMock);
   await expect(ask(input, 'fixture-key')).rejects.toThrow('HTTP 429');
-  await expect(ask(input, 'fixture-key')).rejects.toThrow('Check the original application request');
+  await expect(ask(input, 'fixture-key')).rejects.toThrow('may still be running and may consume credits');
   expect(fetchMock).toHaveBeenCalledTimes(2);
 });
