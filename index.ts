@@ -25,10 +25,10 @@ const handler = createToolHandler({
 
 export default defineTool({
   manifest: {
-    pluginId: 'acedataAceChat', version: '0.1.0',
+    pluginId: 'acedataAceChat', version: '0.1.1',
     name: { en: 'Ace Chat', 'zh-CN': 'Ace Chat 对话' },
     description: { en: 'Ask a fresh Ace Chat question from a FastGPT workflow with your own application key.', 'zh-CN': '使用应用密钥在 FastGPT 工作流中发起一次新的 Ace Chat 对话。' },
-    versionDescription: { en: 'Initial FastGPT release', 'zh-CN': '首个 FastGPT 版本' },
+    versionDescription: { en: 'Clarify shared-key and stop behavior', 'zh-CN': '说明共享密钥及停止行为' },
     author: 'Ace Data Cloud', repoUrl: 'https://github.com/AceDataCloud/AceChatFastGPT',
     tutorialUrl: 'https://github.com/AceDataCloud/AceChatFastGPT#quick-start', tags: ['productivity'], permission: []
   },

@@ -48,7 +48,7 @@ export async function ask(input: AskInput, apiKey: string): Promise<AskOutput> {
       body: JSON.stringify(payload), redirect: 'error', signal: AbortSignal.timeout(120_000)
     });
   } catch {
-    throw new Error('Could not confirm the Ace Chat request. Check the original application request before retrying.');
+    throw new Error('Could not confirm the Ace Chat request. It may still be running and may consume credits. Check the original application request before retrying.');
   }
   if (!response.ok) throw new Error(`Ace Data Cloud HTTP ${response.status}. Check application access and the original request.`);
   let raw: unknown;
